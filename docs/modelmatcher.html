@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>AI Model Matcher</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #0F3854;
+            --teal-muted: #3A7596;
+            --teal-soft: #A2D5D8;
+            --slate-teal: #8CB0B5;
+            --navy-dark: #082336;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(circle at center, #1B4E70 0%, #0F3854 60%, #082336 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::selection {
+            background-color: var(--teal-soft);
+            color: var(--navy);
+        }
+
+        .font-heading {
+            font-family: 'Cinzel', serif;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .top-nav {
+            width: 100%;
+            max-width: 80rem;
+            margin: 0 auto;
+            padding: 2rem 1rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .back-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--slate-teal);
+            text-decoration: none;
+            background-color: rgba(15, 56, 84, 0.6);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(162, 213, 216, 0.3);
+            backdrop-filter: blur(12px);
+            transition: color 0.2s ease;
+        }
+
+        .back-pill:hover {
+            color: var(--teal-soft);
+        }
+
+        .brand-mini {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: #ffffff;
+        }
+
+        .brand-mini-logo {
+            width: 2.5rem;
+            height: 2.5rem;
+            object-fit: contain;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(162, 213, 216, 0.3);
+            background-color: var(--navy);
+            padding: 0.25rem;
+        }
+
+        .brand-mini-title {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.125rem;
+            letter-spacing: 0.05em;
+            color: #ffffff;
+        }
+
+        .matcher-main {
+            flex: 1;
+            padding: 2.5rem 1rem 5rem;
+            max-width: 64rem;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .hero-header {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .eyebrow-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--teal-soft);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .page-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: 0.025em;
+            color: #ffffff;
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .divider-bar {
+            width: 6rem;
+            height: 0.25rem;
+            background: linear-gradient(to right, transparent, var(--teal-soft), transparent);
+            margin: 0 auto;
+            border-radius: 0.25rem;
+        }
+
+        .hero-subtitle {
+            color: var(--slate-teal);
+            font-size: 1rem;
+            max-width: 36rem;
+            margin: 0 auto;
+            line-height: 1.625;
+        }
+
+        .glass-card {
+            background: rgba(15, 56, 84, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(162, 213, 216, 0.3);
+            box-shadow: 0 20px 50px rgba(8, 35, 54, 0.5);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+        }
+
+        .search-card {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .search-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--slate-teal);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .search-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .input-field {
+            flex: 1;
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border-radius: 0.75rem;
+            font-size: 0.875rem;
+            font-family: 'Tajawal', sans-serif;
+            background: rgba(8, 35, 54, 0.6);
+            border: 1px solid rgba(162, 213, 216, 0.3);
+            color: #ffffff;
+        }
+
+        .input-field::placeholder {
+            color: rgba(140, 176, 181, 0.65);
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--teal-soft);
+            box-shadow: 0 0 10px rgba(162, 213, 216, 0.3);
+        }
+
+        .match-btn {
+            padding: 0.875rem 2rem;
+            border-radius: 0.75rem;
+            background-color: var(--teal-soft);
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 0.875rem;
+            font-family: 'Tajawal', sans-serif;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .match-btn:hover {
+            background-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .categories-row-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            border-top: 1px solid rgba(162, 213, 216, 0.2);
+            padding-top: 1rem;
+        }
+
+        .tags-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag-btn {
+            font-size: 0.75rem;
+            font-family: 'Tajawal', sans-serif;
+            background-color: rgba(15, 56, 84, 0.8);
+            color: var(--teal-soft);
+            padding: 0.5rem 1rem;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(162, 213, 216, 0.2);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tag-btn:hover {
+            background-color: rgba(58, 117, 150, 0.3);
+        }
+
+        .tag-btn.active {
+            background-color: var(--teal-soft);
+            color: var(--navy);
+            font-weight: 700;
+            border-color: var(--teal-soft);
+        }
+
+        .results-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .results-section.hidden {
+            display: none;
+        }
+
+        .results-header {
+            border-bottom: 1px solid rgba(162, 213, 216, 0.2);
+            padding-bottom: 1rem;
+        }
+
+        .results-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .results-subtitle {
+            font-size: 0.75rem;
+            color: var(--slate-teal);
+            margin: 0.25rem 0 0;
+        }
+
+        .models-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .model-card {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .model-card--best {
+            border: 2px solid var(--teal-soft);
+            background: rgba(8, 35, 54, 0.9);
+        }
+
+        .model-top-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .model-name-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .model-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .best-badge {
+            padding: 0.125rem 0.75rem;
+            background-color: var(--teal-soft);
+            color: var(--navy);
+            font-size: 0.625rem;
+            font-weight: 800;
+            border-radius: 9999px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .model-tag-label {
+            font-size: 0.75rem;
+            color: var(--teal-soft);
+            font-weight: 600;
+        }
+
+        .model-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding-top: 0.5rem;
+        }
+
+        .tutorial-btn {
+            padding: 0.5rem 0.875rem;
+            background-color: rgba(15, 56, 84, 0.8);
+            color: var(--teal-soft);
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-family: 'Tajawal', sans-serif;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(162, 213, 216, 0.3);
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .tutorial-btn:hover {
+            background-color: rgba(58, 117, 150, 0.3);
+        }
+
+        .open-tool-link {
+            padding: 0.5rem 1rem;
+            background-color: var(--teal-soft);
+            color: var(--navy);
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 0.75rem;
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+            transition: background-color 0.2s ease;
+        }
+
+        .open-tool-link:hover {
+            background-color: #ffffff;
+        }
+
+        .perks-heading {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--slate-teal);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 0 0 0.5rem;
+        }
+
+        .perks-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            font-size: 0.875rem;
+            color: #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.375rem;
+        }
+
+        .perk-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .perk-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 9999px;
+            background-color: var(--teal-soft);
+            flex-shrink: 0;
+        }
+
+        .video-modal {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(8, 35, 54, 0.9);
+            backdrop-filter: blur(12px);
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .video-modal.hidden {
+            display: none;
+        }
+
+        .modal-card {
+            max-width: 48rem;
+            width: 100%;
+            position: relative;
+            border: 2px solid rgba(162, 213, 216, 0.4);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            margin: auto;
+        }
+
+        .modal-card.portrait {
+            max-width: 42rem;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(162, 213, 216, 0.2);
+            margin-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .modal-close-btn {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 9999px;
+            background-color: rgba(162, 213, 216, 0.1);
+            color: var(--teal-soft);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.125rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .modal-close-btn:hover {
+            background-color: rgba(162, 213, 216, 0.2);
+        }
+
+        .modal-body-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .video-frame {
+            width: 100%;
+            max-height: 70vh;
+            margin: 0 auto;
+            aspect-ratio: 16 / 9;
+            background-color: var(--navy-dark);
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 1px solid rgba(162, 213, 216, 0.3);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-frame.portrait {
+            max-width: 320px;
+            aspect-ratio: 9 / 16;
+        }
+
+        .video-frame iframe,
+        .tutorial-video {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            object-fit: cover;
+        }
+
+        .modal-guide {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            text-align: left;
+        }
+
+        .modal-guide-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--teal-soft);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 0;
+        }
+
+        .modal-description {
+            font-size: 0.875rem;
+            color: var(--slate-teal);
+            line-height: 1.625;
+            margin: 0;
+        }
+
+        @media (min-width: 640px) {
+            .top-nav {
+                padding: 2rem 2rem 0;
+            }
+
+            .matcher-main {
+                padding: 2.5rem 1.5rem 5rem;
+            }
+
+            .page-title {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.125rem;
+            }
+
+            .glass-card {
+                padding: 2rem;
+            }
+
+            .search-row {
+                flex-direction: row;
+            }
+
+            .model-top-row {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .model-actions {
+                padding-top: 0;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .modal-body-grid {
+                grid-template-columns: minmax(0, 1.4fr) minmax(220px, 0.8fr);
+            }
+
+            .modal-body-grid.portrait {
+                grid-template-columns: minmax(220px, 320px) 1fr;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .matcher-main {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-nav">
+        <a href="categories.html" class="back-pill">
+            &larr; Back to Categories
+        </a>
+        <a href="index.html" class="brand-mini">
+            <img src="images/Logo.png" alt="AeroTeach Logo" class="brand-mini-logo">
+            <span class="brand-mini-title">AEROTEACH</span>
+        </a>
+    </div>
+
+    <main class="matcher-main">
+
+        <div class="hero-header">
+            <span class="eyebrow-label">Smart Recommendation Engine</span>
+            <h1 class="page-title">AI Model Matcher</h1>
+            <div class="divider-bar"></div>
+            <p class="hero-subtitle">
+                Type your goal or select a category below to discover compatible AI models, view the best-matching tool,
+                watch tutorials, and open the tools directly.
+            </p>
+        </div>
+
+        <div class="glass-card search-card">
+
+            <div class="search-group">
+                <label for="userGoal" class="field-label">
+                    Search by Teaching Goal
+                </label>
+                <div class="search-row">
+                    <input type="text" id="userGoal"
+                        placeholder="e.g. I want to turn a PDF into a quiz, or create slides for history class..."
+                        class="input-field">
+                    <button type="button" onclick="matchAIModelsFromInput()" class="match-btn">
+                        Match AI Models
+                    </button>
+                </div>
+            </div>
+
+            <div class="categories-row-wrap">
+                <span class="field-label">
+                    Or Quick-Select Category
+                </span>
+                <div class="tags-wrap">
+                    <button type="button" onclick="selectCategoryTag('video', this)" class="tag-btn">
+                        Video Script
+                    </button>
+                    <button type="button" onclick="selectCategoryTag('quiz', this)" class="tag-btn">
+                        Quiz &amp; Test
+                    </button>
+                    <button type="button" onclick="selectCategoryTag('slides', this)" class="tag-btn">
+                        Presentation Slides
+                    </button>
+                    <button type="button" onclick="selectCategoryTag('pdf', this)" class="tag-btn">
+                        PDF &amp; Audio
+                    </button>
+                    <button type="button" onclick="selectCategoryTag('research', this)" class="tag-btn">
+                        Fact Check &amp; Research
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="resultsContainer" class="results-section hidden">
+            <div class="results-header">
+                <h2 class="results-title">Recommended AI Models</h2>
+                <p class="results-subtitle">Evaluated for your task. The highest suited tool is highlighted as the top
+                    match.</p>
+            </div>
+
+            <div id="modelsGrid" class="models-list"></div>
+        </div>
+
+    </main>
+
+    <div id="videoModal" class="video-modal hidden">
+        <div class="glass-card modal-card">
+
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-title">Tutorial Video</h3>
+                <button type="button" onclick="closeVideoModal()" class="modal-close-btn">&times;</button>
+            </div>
+
+            <div class="modal-body-grid">
+
+                <div id="videoFrame" class="video-frame"></div>
+
+                <div class="modal-guide">
+                    <h4 class="modal-guide-label">Quick Tutorial Guide</h4>
+                    <p id="modalDescription" class="modal-description"></p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const claudeEmbedUrl = "https://jumpshare.com/embed/2cb9n6z6EL5gSZP89mO6";
+
+        const modelDatabase = {
+            pdf: {
+                title: "PDF & Document Analysis",
+                models: [
+                    {
+                        name: "NotebookLLM (by Google)",
+                        tag: "Document Research",
+                        isBest: true,
+                        perks: ["Grounds answers strictly in your uploaded PDF documents without hallucinations", "Generates an instant 2-person audio podcast summary", "Creates study guides automatically"],
+                        tutorial: "Upload your source PDF in NotebookLLM, then click Generate Audio Overview.",
+                        url: "https://notebooklm.google.com/",
+                        videoFile: "videos/notebookllm-tutorial.mp4",
+                        aspect: "9/16"
+                    },
+                    {
+                        name: "Claude 3.5 Sonnet",
+                        tag: "Pedagogical Reasoning",
+                        isBest: false,
+                        perks: ["Superior reading comprehension and structured document analysis", "Extracts key lesson concepts instantly"],
+                        tutorial: "Paste your text into Claude and ask for a structured bulleted study sheet.",
+                        url: "https://claude.ai/",
+                        embedUrl: claudeEmbedUrl,
+                        aspect: "9/16"
+                    },
+                    {
+                        name: "Perplexity AI",
+                        tag: "Live Search & Citations",
+                        isBest: false,
+                        perks: ["Quick web citations", "Verifies document facts against live web sources"],
+                        tutorial: "Type your research query to receive cited answers instantly.",
+                        url: "https://www.perplexity.ai/",
+                        videoFile: "videos/perplexity-tutorial.mp4",
+                        aspect: "9/16"
+                    }
+                ]
+            },
+            slides: {
+                title: "Presentation Slides",
+                models: [
+                    {
+                        name: "Gamma App",
+                        tag: "Slide Generation",
+                        isBest: true,
+                        perks: ["Generates complete presentation decks with layouts in seconds", "No formatting needed", "Inline AI editing prompts"],
+                        tutorial: "Enter your presentation topic and select a template style in Gamma.",
+                        url: "https://gamma.app/",
+                        videoFile: "videos/gamma-tutorial.mp4",
+                        aspect: "9/16"
+                    },
+                    {
+                        name: "ChatGPT (GPT-4o)",
+                        tag: "Outline Generation",
+                        isBest: false,
+                        perks: ["Great for creating slide-by-slide text outlines", "Easy conversational editing"],
+                        tutorial: "Ask ChatGPT to outline 10 slides for your history lesson.",
+                        url: "https://chatgpt.com/",
+                        videoFile: "videos/chatgpt-tutorial.mp4",
+                        aspect: "9/16"
+                    },
+                    {
+                        name: "Gemini",
+                        tag: "Workspace Integration",
+                        isBest: false,
+                        perks: ["Direct export options to Google Workspace", "Fast generation speed"],
+                        tutorial: "Prompt Gemini to generate slide points and export directly.",
+                        url: "https://gemini.google.com/",
+                        videoFile: "videos/gemini-tutorial.mp4",
+                        aspect: "9/16"
+                    }
+                ]
+            },
+            video: {
+                title: "Video Script & Storytelling",
+                models: [
+                    {
+                        name: "Claude 3.5 Sonnet",
+                        tag: "Pedagogical Scripting",
+                        isBest: true,
+                        perks: ["Industry-leading reasoning for educational video scripts and timing", "Adheres strictly to target grade-level language"],
+                        tutorial: "Prompt Claude with your grade level and target video duration requirements.",
+                        url: "https://claude.ai/",
+                        embedUrl: claudeEmbedUrl,
+                        aspect: "9/16"
+                    },
+                    {
+                        name: "Pi (by Inflection AI)",
+                        tag: "Conversational Dialogue",
+                        isBest: false,
+                        perks: ["Extremely natural dialogue and storytelling tone", "Great for roleplay video scripts"],
+                        tutorial: "Talk to Pi to brainstorm character dialogue for educational roleplay.",
+                        url: "https://pi.ai/",
+                        videoFile: "videos/pi-tutorial.mp4",
+                        aspect: "9/16"
+                    },
+                    {
+                        name: "ChatGPT",
+                        tag: "Creative Content",
+                        isBest: false,
+                        perks: ["Fast generation for creative video outlines", "Versatile formatting options"],
+                        tutorial: "Ask ChatGPT to outline a 60-second educational script.",
+                        url: "https://chatgpt.com/",
+                        videoFile: "videos/chatgpt-tutorial.mp4",
+                        aspect: "9/16"
+                    }
+                ]
+            },
+            quiz: {
+                title: "Quiz & Test Assessment",
+                models: [
+                    {
+                        name: "Claude 3.5 Sonnet",
+                        tag: "Assessment & Rubrics",
+                        isBest: true,
+                        perks: ["Generates quizzes aligned with Bloom's Taxonomy cognitive tiers", "Creates precise grading rubrics"],
+                        tutorial: "Provide target learning goals and ask for a 5-question tiered quiz.",
+                        url: "https://claude.ai/",
+                        embedUrl: claudeEmbedUrl,
+                        aspect: "9/16"
+                    },
+                    {
+                        name: "ChatGPT",
+                        tag: "Question Generation",
+                        isBest: false,
+                        perks: ["Instant multiple-choice and true/false test generation", "Quick answer key formatting"],
+                        tutorial: "Paste key points and request a 10-question quiz with an answer key.",
+                        url: "https://chatgpt.com/",
+                        videoFile: "videos/chatgpt-tutorial.mp4",
+                        aspect: "9/16"
+                    },
+                    {
+                        name: "Gemini",
+                        tag: "Fast Review Sets",
+                        isBest: false,
+                        perks: ["Generates quick practice problems and review sets", "Accessible integration"],
+                        tutorial: "Request a set of concept review questions based on your lesson outline.",
+                        url: "https://gemini.google.com/",
+                        videoFile: "videos/gemini-tutorial.mp4",
+                        aspect: "9/16"
+                    }
+                ]
+            },
+            research: {
+                title: "Fact Checking & Live Research",
+                models: [
+                    {
+                        name: "Perplexity AI",
+                        tag: "Fact Check Engine",
+                        isBest: true,
+                        perks: ["Provides real-time web citations for every statement", "Double-checks facts before lesson delivery", "Organizes research cleanly"],
+                        tutorial: "Search your educational topic and click citations to verify source materials.",
+                        url: "https://www.perplexity.ai/",
+                        videoFile: "videos/perplexity-tutorial.mp4",
+                        aspect: "9/16"
+                    },
+                    {
+                        name: "NotebookLLM (by Google)",
+                        tag: "Source Synthesis",
+                        isBest: false,
+                        perks: ["Cross-references multiple uploaded papers and articles", "Maintains clean source context"],
+                        tutorial: "Upload your research articles and query across all sources simultaneously.",
+                        url: "https://notebooklm.google.com/",
+                        videoFile: "videos/notebookllm-tutorial.mp4",
+                        aspect: "9/16"
+                    },
+                    {
+                        name: "Gemini",
+                        tag: "Web Access",
+                        isBest: false,
+                        perks: ["Up-to-date web information synthesis", "Fast answer drafting"],
+                        tutorial: "Ask Gemini to search for current data and summarize key statistics.",
+                        url: "https://gemini.google.com/",
+                        videoFile: "videos/gemini-tutorial.mp4",
+                        aspect: "9/16"
+                    }
+                ]
+            }
+        };
+
+        let currentModels = [];
+
+        function selectCategoryTag(categoryKey, btnElement) {
+            document.querySelectorAll('.tag-btn').forEach(btn => btn.classList.remove('active'));
+            if (btnElement) btnElement.classList.add('active');
+
+            const selectedData = modelDatabase[categoryKey];
+            renderModels(selectedData.models);
+        }
+
+        function matchAIModelsFromInput() {
+            const input = document.getElementById('userGoal').value.toLowerCase().trim();
+            if (!input) {
+                alert("Please enter a teaching goal or select a category tag!");
+                return;
+            }
+
+            document.querySelectorAll('.tag-btn').forEach(btn => btn.classList.remove('active'));
+
+            let matchedKey = 'video';
+            if (input.includes('pdf') || input.includes('doc') || input.includes('textbook') || input.includes('audio') || input.includes('podcast')) {
+                matchedKey = 'pdf';
+            } else if (input.includes('slide') || input.includes('presentation') || input.includes('powerpoint') || input.includes('deck')) {
+                matchedKey = 'slides';
+            } else if (input.includes('quiz') || input.includes('test') || input.includes('exam') || input.includes('assessment') || input.includes('rubric')) {
+                matchedKey = 'quiz';
+            } else if (input.includes('research') || input.includes('fact') || input.includes('cite') || input.includes('verify')) {
+                matchedKey = 'research';
+            }
+
+            renderModels(modelDatabase[matchedKey].models);
+        }
+
+        function renderModels(modelsList) {
+            currentModels = modelsList;
+            const resultsContainer = document.getElementById('resultsContainer');
+            const modelsGrid = document.getElementById('modelsGrid');
+
+            modelsGrid.innerHTML = '';
+
+            modelsList.forEach((model, index) => {
+                const card = document.createElement('div');
+                card.className = model.isBest
+                    ? 'glass-card model-card model-card--best'
+                    : 'glass-card model-card';
+
+                let perksHtml = '';
+                model.perks.forEach(perk => {
+                    perksHtml += `<li class="perk-item"><span class="perk-dot"></span><span>${perk}</span></li>`;
+                });
+
+                card.innerHTML = `
+                    <div class="model-top-row">
+                        <div>
+                            <div class="model-name-row">
+                                <h3 class="model-name">${model.name}</h3>
+                                ${model.isBest ? '<span class="best-badge">Best Match</span>' : ''}
+                            </div>
+                            <span class="model-tag-label">${model.tag}</span>
+                        </div>
+                        <div class="model-actions">
+                            <button type="button" onclick="openVideoModal(${index})" class="tutorial-btn">
+                                Watch Tutorial
+                            </button>
+                            <a href="${model.url}" target="_blank" rel="noopener" class="open-tool-link">
+                                Open Tool &rarr;
+                            </a>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="perks-heading">Key Perks for Educators</h4>
+                        <ul class="perks-list">${perksHtml}</ul>
+                    </div>
+                `;
+
+                modelsGrid.appendChild(card);
+            });
+
+            resultsContainer.classList.remove('hidden');
+            resultsContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openVideoModal(index) {
+            const model = currentModels[index];
+            if (!model) return;
+
+            document.getElementById('modalTitle').innerText = `How to use ${model.name}`;
+            document.getElementById('modalDescription').innerText = model.tutorial;
+
+            const isPortrait = (model.aspect || '9/16') === '9/16';
+            const modalCard = document.querySelector('#videoModal .modal-card');
+            const modalGrid = document.querySelector('#videoModal .modal-body-grid');
+            const frame = document.getElementById('videoFrame');
+
+            modalCard.classList.toggle('portrait', isPortrait);
+            modalGrid.classList.toggle('portrait', isPortrait);
+            frame.classList.toggle('portrait', isPortrait);
+            frame.innerHTML = '';
+
+            if (model.embedUrl) {
+                const iframe = document.createElement('iframe');
+                iframe.src = model.embedUrl;
+                iframe.title = `${model.name} Tutorial`;
+                iframe.allow = "accelerometer *; autoplay *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *";
+                iframe.allowFullscreen = true;
+                iframe.referrerPolicy = "strict-origin-when-cross-origin";
+                frame.appendChild(iframe);
+            } else {
+                const video = document.createElement('video');
+                video.className = 'tutorial-video';
+                video.controls = true;
+                const source = document.createElement('source');
+                source.src = model.videoFile || '';
+                source.type = 'video/mp4';
+                video.appendChild(source);
+                frame.appendChild(video);
+                video.load();
+            }
+
+            document.getElementById('videoModal').classList.remove('hidden');
+        }
+
+        function closeVideoModal() {
+            const frame = document.getElementById('videoFrame');
+            const video = frame.querySelector('video');
+            if (video) {
+                video.pause();
+                video.currentTime = 0;
+            }
+            frame.innerHTML = '';
+            document.getElementById('videoModal').classList.add('hidden');
+        }
+
+        document.getElementById('videoModal').addEventListener('click', e => {
+            if (e.target.id === 'videoModal') closeVideoModal();
+        });
+    </script>
+</body>
+
+</html>
