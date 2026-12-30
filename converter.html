@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Converter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <style>
+        .cv-page { max-width: 900px; margin: 0 auto; padding-bottom: 4rem; }
+        .cv-topnav { display: flex; align-items: center; padding: 1rem 0; margin-bottom: 1rem; }
+        .cv-back-btn {
+            display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem;
+            background: rgba(15, 56, 84, 0.65); border: 1px solid rgba(162, 213, 216, 0.2);
+            border-radius: 999px; color: #8CB0B5; font-weight: 600; font-size: 0.9rem;
+            cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif; text-decoration: none;
+        }
+        .cv-back-btn:hover { color: #A2D5D8; border-color: #A2D5D8; }
+        .cv-upload-zone {
+            border: 2px dashed rgba(162, 213, 216, 0.3); border-radius: 16px; padding: 3rem 2rem;
+            text-align: center; background: rgba(8, 35, 54, 0.5); transition: all 0.3s; cursor: pointer; margin-top: 1rem;
+        }
+        .cv-upload-zone:hover, .cv-upload-zone.dragover { border-color: #A2D5D8; background: rgba(162, 213, 216, 0.1); }
+        .cv-upload-zone h3 { margin-bottom: 0.5rem; font-size: 1.25rem; color: #fff; }
+        .cv-upload-zone p { color: #8CB0B5; margin-bottom: 1.5rem; font-size: 0.95rem; }
+        .cv-format-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 2rem; }
+        .cv-format-card {
+            background: rgba(15, 56, 84, 0.65); border: 1px solid rgba(162, 213, 216, 0.2); border-radius: 16px;
+            padding: 1.5rem; cursor: pointer; transition: all 0.2s; display: flex; align-items: flex-start; gap: 1rem;
+        }
+        .cv-format-card:hover { border-color: #A2D5D8; }
+        .cv-format-card.selected { border-color: #A2D5D8; background: rgba(162, 213, 216, 0.1); }
+        .cv-format-card input { margin-top: 0.25rem; accent-color: #A2D5D8; width: 1.1rem; height: 1.1rem; }
+        .cv-format-card h4 { margin: 0 0 0.25rem 0; font-size: 1rem; color: #fff; font-family: 'Inter', sans-serif; font-weight: 700; }
+        .cv-format-card p { margin: 0; font-size: 0.85rem; color: #8CB0B5; font-family: 'Inter', sans-serif; }
+        .cv-action-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(162, 213, 216, 0.2); flex-wrap: wrap; gap: 1rem; }
+        .cv-stats { display: flex; gap: 1.5rem; margin-top: 1rem; font-size: 0.85rem; color: #8CB0B5; font-family: 'Inter', sans-serif; flex-wrap: wrap; }
+        .cv-stats span { color: #A2D5D8; font-weight: 700; }
+        .cv-results { margin-top: 3rem; display: none; }
+        .cv-results.active { display: block; }
+        .cv-tabs { display: flex; gap: 0.5rem; border-bottom: 1px solid rgba(162, 213, 216, 0.2); margin-bottom: 1.5rem; overflow-x: auto; }
+        .cv-tab-btn { background: none; border: none; color: #8CB0B5; padding: 0.75rem 1.25rem; font-family: 'Inter', sans-serif; font-weight: 600; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; transition: all 0.2s; font-size: 0.95rem; }
+        .cv-tab-btn:hover { color: #fff; }
+        .cv-tab-btn.active { color: #A2D5D8; border-bottom-color: #A2D5D8; }
+        .cv-tab-content { display: none; animation: cvFadeIn 0.3s ease; }
+        .cv-tab-content.active { display: block; }
+        @keyframes cvFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .cv-loading { display: none; text-align: center; padding: 3rem; }
+        .cv-spinner { width: 40px; height: 40px; border: 4px solid rgba(162, 213, 216, 0.2); border-top: 4px solid #A2D5D8; border-radius: 50%; animation: cvSpin 1s linear infinite; margin: 0 auto 1rem; }
+        @keyframes cvSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .cv-generated-box { background: rgba(8, 35, 54, 0.5); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(162, 213, 216, 0.2); color: #fff; line-height: 1.7; font-family: 'Inter', sans-serif; }
+        .cv-tab-actions { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+        .cv-empty { color: #8CB0B5; font-size: 0.95rem; }
+
+        .cv-quiz-container { display: flex; flex-direction: column; gap: 1rem; }
+        .cv-question-card { background: rgba(15, 56, 84, 0.8); border: 1px solid rgba(162, 213, 216, 0.15); border-radius: 12px; padding: 1.25rem; }
+        .cv-q-header { font-weight: 700; color: #A2D5D8; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+        .cv-q-text { margin: 0 0 1rem 0; font-size: 0.95rem; color: #e2e8f0; }
+        .cv-q-text .cv-blank { display: inline-block; min-width: 90px; border-bottom: 2px solid #A2D5D8; text-align: center; color: #A2D5D8; font-weight: 700; }
+        .cv-options { display: flex; flex-direction: column; gap: 0.5rem; }
+        .cv-option { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem; background: rgba(8, 35, 54, 0.6); border: 1px solid transparent; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 0.9rem; color: #e2e8f0; }
+        .cv-option:hover { background: rgba(162, 213, 216, 0.1); }
+        .cv-option input { accent-color: #A2D5D8; }
+        .cv-option.reveal-correct { border-color: #10B981; background: rgba(16, 185, 129, 0.12); color: #6ee7b7; }
+
+        .cv-game-steps { list-style: none; padding: 0; counter-reset: step; }
+        .cv-game-steps li { position: relative; padding-left: 2.5rem; margin-bottom: 1rem; font-size: 0.95rem; color: #e2e8f0; }
+        .cv-game-steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; width: 1.8rem; height: 1.8rem; background: #A2D5D8; color: #082336; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
+        .cv-game-title { color: #A2D5D8; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .cv-term-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+        .cv-term-chip { background: rgba(162, 213, 216, 0.12); border: 1px solid rgba(162, 213, 216, 0.3); color: #A2D5D8; padding: 0.35rem 0.8rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+
+        .cv-summary-block { margin-bottom: 1.5rem; }
+        .cv-summary-block h4 { color: #A2D5D8; font-size: 1rem; margin-bottom: 0.5rem; border-bottom: 1px solid rgba(162, 213, 216, 0.2); padding-bottom: 0.5rem; }
+        .cv-summary-block ul { padding-left: 1.5rem; color: #e2e8f0; }
+        .cv-summary-block li { margin-bottom: 0.5rem; }
+
+        .cv-reading-tier { background: rgba(15, 56, 84, 0.8); border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; border-left: 4px solid #A2D5D8; }
+        .cv-reading-tier h4 { color: #A2D5D8; margin: 0 0 0.5rem 0; font-size: 0.9rem; text-transform: uppercase; }
+        .cv-reading-tier p { margin: 0; color: #e2e8f0; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+    
+
+    <div class="container cv-page">
+        <div class="cv-topnav">
+            <a href="categories.html" class="cv-back-btn">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                Back to Categories
+            </a>
+        </div>
+
+        <div class="ml-header">
+            <h1>Multi-Format Content Converter</h1>
+            <div class="ml-divider"></div>
+            <p>Upload your teaching material and automatically transform it into multiple interactive formats.</p>
+        </div>
+
+        <div class="card" style="padding: 2rem;">
+            <div class="cv-upload-zone" id="dropZone">
+                <svg width="48" height="48" fill="none" stroke="#A2D5D8" stroke-width="1.5" viewBox="0 0 24 24" style="margin: 0 auto 1rem;"><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                <h3>Drag and drop your file here</h3>
+                <p>Supports PDF and TXT files (Max 10MB)</p>
+                <button class="btn btn-outline" type="button">Browse Files</button>
+                <input type="file" id="fileInput" hidden accept=".pdf,.txt">
+            </div>
+
+            <div class="cv-stats" id="docStats" style="display: none;">
+                <div>Word Count: <span id="wordCount">0</span></div>
+                <div>Reading Time: <span id="readTime">0</span> mins</div>
+                <div>Key Terms Found: <span id="keyTermCount">0</span></div>
+            </div>
+
+            <h3 style="margin-top: 2rem; margin-bottom: 1rem; font-family: 'Inter', sans-serif;">Select Output Formats</h3>
+            <div class="cv-format-grid">
+                <label class="cv-format-card selected">
+                    <input type="checkbox" value="quiz" checked>
+                    <div><h4>Quiz</h4><p>Fill-in-the-blank questions built from the document's own key terms.</p></div>
+                </label>
+                <label class="cv-format-card selected">
+                    <input type="checkbox" value="game" checked>
+                    <div><h4>Gamified Activity</h4><p>A scavenger hunt using the actual concepts found in your file.</p></div>
+                </label>
+                <label class="cv-format-card selected">
+                    <input type="checkbox" value="summary" checked>
+                    <div><h4>Visual Infographic Summary</h4><p>Extracts the most important sentences by keyword density.</p></div>
+                </label>
+                <label class="cv-format-card">
+                    <input type="checkbox" value="reading">
+                    <div><h4>Simplified Reading Companion</h4><p>Reading tiers anchored to the document's main topics.</p></div>
+                </label>
+            </div>
+
+            <div class="cv-action-bar">
+                <div id="fileName" style="color: #8CB0B5; font-size: 0.9rem; font-family: 'Inter', sans-serif;">No file selected</div>
+                <button class="btn btn-primary" id="convertBtn" disabled>Generate Formats</button>
+            </div>
+        </div>
+
+        <div class="cv-loading" id="loadingState">
+            <div class="cv-spinner"></div>
+            <h3 style="font-family: 'Inter', sans-serif;">Processing your document...</h3>
+            <p style="color: #8CB0B5; margin-top: 0.5rem; font-family: 'Inter', sans-serif;">Extracting text and analyzing content.</p>
+        </div>
+
+        <div class="cv-results" id="resultsContainer">
+            <h2 style="margin-bottom: 1.5rem; font-family: 'Cinzel', serif;">Generated Materials</h2>
+            <div class="cv-tabs" id="tabsContainer"></div>
+            <div id="tabsContent"></div>
+        </div>
+    </div>
+
+
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const fileNameDisplay = document.getElementById('fileName');
+        const convertBtn = document.getElementById('convertBtn');
+        const formatCards = document.querySelectorAll('.cv-format-card');
+        const loadingState = document.getElementById('loadingState');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const docStats = document.getElementById('docStats');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+        dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+        dropZone.addEventListener('drop', (e) => { e.preventDefault(); dropZone.classList.remove('dragover'); if (e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]); });
+        fileInput.addEventListener('change', (e) => { if (e.target.files.length > 0) handleFile(e.target.files[0]); });
+
+        function handleFile(file) {
+            if (file.type === 'application/pdf' || file.type === 'text/plain') {
+                fileNameDisplay.textContent = 'Selected: ' + file.name;
+                convertBtn.disabled = false;
+            } else {
+                alert('Please upload a PDF or TXT file.');
+            }
+        }
+
+        formatCards.forEach(card => {
+            const checkbox = card.querySelector('input');
+            checkbox.addEventListener('change', () => card.classList.toggle('selected', checkbox.checked));
+        });
+
+        convertBtn.addEventListener('click', async () => {
+            const file = fileInput.files[0];
+            if (!file) return;
+            loadingState.style.display = 'block';
+            resultsContainer.classList.remove('active');
+            convertBtn.disabled = true;
+            try {
+                let raw = await extractTextFromFile(file);
+                let text = cleanText(raw);
+                if (text.replace(/\s/g, '').length < 40) {
+                    alert('Could not read enough text from this file. If it is a scanned PDF (image only), the text cannot be extracted in the browser. Try a text-based PDF or a .txt file.');
+                    loadingState.style.display = 'none';
+                    convertBtn.disabled = false;
+                    return;
+                }
+                const rtl = isArabic(text);
+                const sentences = getSentences(text);
+                const keywords = extractKeywords(text);
+                updateStats(text, keywords.length);
+                await new Promise(r => setTimeout(r, 1000));
+                const selected = Array.from(document.querySelectorAll('.cv-format-card input:checked')).map(cb => cb.value);
+                const data = generateFormats(text, sentences, keywords, selected, rtl);
+                renderResults(data, selected, rtl);
+            } catch (error) {
+                alert('Error processing file: ' + error.message);
+            } finally {
+                loadingState.style.display = 'none';
+                convertBtn.disabled = false;
+            }
+        });
+
+        function cleanText(text) {
+            return text
+                .replace(/[\uFFFD\u25C6\u2591\u2592\u2593\u25A0\u25A1]/g, '')
+                .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+                .replace(/[ \t]+/g, ' ')
+                .replace(/\n\s*\n/g, '\n\n')
+                .trim();
+        }
+
+        function isArabic(text) {
+            const arabic = (text.match(/[\u0600-\u06FF]/g) || []).length;
+            const letters = (text.match(/[\p{L}]/gu) || []).length;
+            return letters > 0 && arabic / letters > 0.4;
+        }
+
+        function getSentences(text) {
+            const raw = text.split(/(?<=[.!?\u061F\u060C\u061B])\s+/);
+            return raw.map(s => s.trim()).filter(s => s.replace(/[\s\p{P}]/gu, '').length > 12);
+        }
+
+        function extractKeywords(text) {
+            const stop = new Set(['the','and','for','are','was','were','with','this','that','have','has','from','they','their','you','your','will','would','can','could','about','into','than','then','there','here','what','which','when','where','who','how','all','any','some','more','most','also','just','only','very','much','many','each','every','both','because','while','during','before','after','above','below','over','under','again','once','of','to','in','on','at','by','as','is','it','be','or','an','a','not','no','so','if','but','do','did','does','may','might','must','should','shall','we','our','us','he','she','him','her','his','hers','them','i','me','my','mine','من','الى','إلى','في','على','أن','ان','هذا','هذه','التي','الذي','مع','عن','عند','كل','بعض','قد','ما','لا','هو','هي','نحن','هم','كان','يكون','لكن','او','أو','ثم','حتى','بين','عندما','ال']);
+            const freq = {};
+            const tokens = text.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/);
+            for (const t of tokens) {
+                if (t.length < 3) continue;
+                if (/^\d+$/.test(t)) continue;
+                if (!/[\p{L}]/u.test(t)) continue;
+                if (stop.has(t)) continue;
+                freq[t] = (freq[t] || 0) + 1;
+            }
+            const singles = Object.entries(freq).filter(e => e[1] >= 2).sort((a, b) => b[1] - a[1]).slice(0, 12).map(e => e[0]);
+            const phrases = (text.match(/([A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)+)/g) || [])
+                .map(p => p.trim())
+                .filter(p => p.split(/\s+/).length <= 4 && p.length <= 40 && !/[\uFFFD]/.test(p));
+            const combined = [...new Set([...phrases, ...singles])];
+            return combined.filter(k => k.length >= 3 && !/^\d+$/.test(k)).slice(0, 14);
+        }
+
+        function shuffle(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function escapeReg(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+        function buildQuiz(sentences, keywords) {
+            const stems = [
+                'Fill in the blank with the correct term from the document:',
+                'Which key concept completes this statement?',
+                'Identify the term that best fits the missing space:',
+                'Based on the source material, choose the word that belongs in the blank:'
+            ];
+            const questions = [];
+            const used = new Set();
+            for (const kw of keywords) {
+                if (questions.length >= 3) break;
+                const re = new RegExp(escapeReg(kw), 'i');
+                const idx = sentences.findIndex((s, i) => !used.has(i) && re.test(s) && s.replace(/[\s\p{P}]/gu, '').length > 20);
+                if (idx === -1) continue;
+                used.add(idx);
+                const blanked = sentences[idx].replace(re, '____');
+                const short = blanked.length > 160 ? blanked.slice(0, 160) + '...' : blanked;
+                const distractors = shuffle(keywords.filter(k => k.toLowerCase() !== kw.toLowerCase())).slice(0, 3);
+                questions.push({ stem: stems[questions.length % stems.length], text: short, answer: kw, options: shuffle([kw, ...distractors]) });
+            }
+            return questions;
+        }
+
+        function generateFormats(text, sentences, keywords, formats, rtl) {
+            const data = {};
+            const paragraphs = text.split(/\n\s*\n/).filter(p => p.trim().length > 20);
+
+            if (formats.includes('quiz')) {
+                const questions = buildQuiz(sentences, keywords);
+                let html = '<div class="cv-quiz-container"><h3 style="margin-bottom:1rem; color:#A2D5D8;">Quiz</h3>';
+                if (!questions.length) {
+                    html += '<p class="cv-empty">Not enough clean text was detected to build questions. Try a longer or text-based file.</p>';
+                }
+                questions.forEach((q, i) => {
+                    html += `<div class="cv-question-card">
+                        <div class="cv-q-header">Question ${i + 1} (Recall)</div>
+                        <p class="cv-q-text">${q.stem}<br><span style="color:#cbd5e1;">"${q.text.replace('____', '<span class="cv-blank">?</span>')}"</span></p>
+                        <div class="cv-options">`;
+                    q.options.forEach(opt => {
+                        const correct = opt.toLowerCase() === q.answer.toLowerCase();
+                        html += `<label class="cv-option" data-correct="${correct}"><input type="radio" name="q${i}"> ${opt}</label>`;
+                    });
+                    html += '</div></div>';
+                });
+                if (questions.length) html += '<button class="btn btn-outline btn-sm" onclick="revealAnswers()">Reveal Answers</button>';
+                html += '</div>';
+                data.quiz = html;
+            }
+
+            if (formats.includes('game')) {
+                const terms = keywords.slice(0, 6);
+                let html = '<div><h3 style="margin-bottom:1rem; color:#A2D5D8;">Gamified Classroom Activity</h3>';
+                html += `<div class="cv-game-title">Scavenger Hunt: ${terms[0] || 'Key Concepts'} &amp; More</div>
+                <p style="margin-bottom:1rem; color:#8CB0B5;">Objective: Teams locate and define the core concepts extracted from your document.</p>
+                <h4 style="color:#fff; margin-bottom:0.5rem;">Instructions:</h4>
+                <ul class="cv-game-steps">
+                    <li>Divide the class into teams of 4.</li>
+                    <li>Display the term list below and hide the matching sentences around the room.</li>
+                    <li>Each team finds a term, matches it to the sentence where it appears, and writes a one-line definition.</li>
+                    <li>First team with 3 correct matches wins.</li>
+                </ul>
+                <h4 style="color:#fff; margin: 1rem 0 0.5rem;">Terms to find:</h4>
+                <div class="cv-term-chips">`;
+                terms.forEach(t => { html += `<span class="cv-term-chip">${t}</span>`; });
+                html += '</div></div>';
+                data.game = html;
+            }
+
+            if (formats.includes('summary')) {
+                const scored = sentences.map(s => {
+                    let score = 0;
+                    const lower = s.toLowerCase();
+                    keywords.forEach(k => { if (lower.includes(k.toLowerCase())) score++; });
+                    return { s, score };
+                }).filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 4).map(x => x.s);
+                let html = '<div><h3 style="margin-bottom:1rem; color:#A2D5D8;">Visual Infographic Summary</h3>';
+                html += `<div class="cv-summary-block"><h4>Introduction</h4><p style="color:#e2e8f0;">${paragraphs[0] ? paragraphs[0].slice(0, 220) + (paragraphs[0].length > 220 ? '...' : '') : 'No introduction found.'}</p></div>`;
+                html += '<div class="cv-summary-block"><h4>Core Concepts</h4><ul>';
+                (scored.length ? scored : sentences.slice(0, 3)).forEach(s => { html += `<li>${s.length > 180 ? s.slice(0, 180) + '...' : s}</li>`; });
+                html += '</ul></div>';
+                html += `<div class="cv-summary-block"><h4>Conclusion</h4><p style="color:#e2e8f0;">${paragraphs[paragraphs.length - 1] ? paragraphs[paragraphs.length - 1].slice(0, 220) + '...' : 'No conclusion found.'}</p></div></div>`;
+                data.summary = html;
+            }
+
+            if (formats.includes('reading')) {
+                const topics = keywords.slice(0, 3).join(', ');
+                let html = '<div><h3 style="margin-bottom:1rem; color:#A2D5D8;">Simplified Reading Companion</h3>';
+                html += `<div class="cv-reading-tier"><h4>Tier 1: Simplified</h4><p>This text is about ${topics || 'the main ideas'}. Read slowly and highlight the words you know.</p></div>`;
+                html += `<div class="cv-reading-tier"><h4>Tier 2: Standard</h4><p>${text.slice(0, 300)}${text.length > 300 ? '...' : ''}</p></div>`;
+                html += `<div class="cv-reading-tier"><h4>Tier 3: Advanced</h4><p>The document examines ${topics || 'complex concepts'} in depth. Analyze how each term connects to the overall argument.</p></div></div>`;
+                data.reading = html;
+            }
+
+            return data;
+        }
+
+        function updateStats(text, termCount) {
+            const words = text.split(/\s+/).filter(w => w.length > 0).length;
+            document.getElementById('wordCount').textContent = words;
+            document.getElementById('readTime').textContent = Math.ceil(words / 200);
+            document.getElementById('keyTermCount').textContent = termCount;
+            docStats.style.display = 'flex';
+        }
+
+        async function extractTextFromFile(file) {
+            if (file.type === 'text/plain') return await file.text();
+            if (file.type === 'application/pdf') {
+                const arrayBuffer = await file.arrayBuffer();
+                const pdf = await pdfjsLib.getDocument(arrayBuffer).promise;
+                let full = '';
+                for (let i = 1; i <= pdf.numPages; i++) {
+                    const page = await pdf.getPage(i);
+                    const content = await page.getTextContent();
+                    full += content.items.map(item => item.str).join(' ') + '\n\n';
+                }
+                return full;
+            }
+            throw new Error('Unsupported file type');
+        }
+
+        function renderResults(data, formats, rtl) {
+            const tabsContainer = document.getElementById('tabsContainer');
+            const tabsContent = document.getElementById('tabsContent');
+            tabsContainer.innerHTML = '';
+            tabsContent.innerHTML = '';
+            const dir = rtl ? 'rtl' : 'ltr';
+            formats.forEach((format, index) => {
+                const title = format.charAt(0).toUpperCase() + format.slice(1);
+                const content = data[format] || '<p class="cv-empty">Content not generated.</p>';
+                tabsContainer.innerHTML += `<button class="cv-tab-btn ${index === 0 ? 'active' : ''}" onclick="switchTab('${format}')">${title}</button>`;
+                tabsContent.innerHTML += `
+                    <div class="cv-tab-content ${index === 0 ? 'active' : ''}" id="tab-${format}">
+                        <div class="cv-tab-actions">
+                            <button class="btn btn-outline btn-sm" onclick="copyContent('${format}')">Copy Text</button>
+                            <button class="btn btn-outline btn-sm" onclick="downloadContent('${format}', '${title}')">Download .txt</button>
+                        </div>
+                        <div class="cv-generated-box" dir="${dir}" id="content-${format}">${content}</div>
+                    </div>`;
+            });
+            resultsContainer.classList.add('active');
+        }
+
+        window.switchTab = function (format) {
+            document.querySelectorAll('.cv-tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.cv-tab-content').forEach(c => c.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('tab-' + format).classList.add('active');
+        };
+
+        window.revealAnswers = function () {
+            document.querySelectorAll('.cv-option').forEach(opt => {
+                opt.classList.remove('reveal-correct');
+                if (opt.dataset.correct === 'true') opt.classList.add('reveal-correct');
+            });
+        };
+
+        window.copyContent = function (format) {
+            const text = document.getElementById('content-' + format).innerText;
+            navigator.clipboard.writeText(text).then(() => alert('Copied to clipboard!'));
+        };
+
+        window.downloadContent = function (format, title) {
+            const text = document.getElementById('content-' + format).innerText;
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'AeroTeach_' + title + '.txt';
+            a.click(); URL.revokeObjectURL(url);
+        };
+    </script>
+</body>
+</html>

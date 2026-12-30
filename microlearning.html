@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Micro Learning Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #0F3854;
+            --teal-muted: #3A7596;
+            --teal-soft: #A2D5D8;
+            --slate-teal: #8CB0B5;
+            --navy-dark: #082336;
+            --navy-light: #1B4E70;
+            --glass-bg: rgba(15, 56, 84, 0.85);
+            --glass-border: rgba(162, 213, 216, 0.25);
+            --glass-hover: rgba(162, 213, 216, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(circle at center, var(--navy-light) 0%, var(--navy) 60%, var(--navy-dark) 100%);
+            color: #ffffff;
+            line-height: 1.5;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Cinzel', serif;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 80rem;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0 1rem;
+        }
+
+        .back-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(15, 56, 84, 0.72);
+            border: 1px solid rgba(162, 213, 216, 0.3);
+            padding: 0.4rem 0.9rem;
+            border-radius: 9999px;
+            color: var(--slate-teal);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .back-pill:hover {
+            color: var(--teal-soft);
+            border-color: var(--teal-soft);
+        }
+
+        .brand-mini {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand-mini-logo {
+            width: 2.25rem;
+            height: 2.25rem;
+            object-fit: contain;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(162, 213, 216, 0.3);
+            background-color: var(--navy);
+            padding: 0.25rem;
+        }
+
+        .brand-mini-title {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.05em;
+            color: #ffffff;
+        }
+
+        .hero {
+            text-align: center;
+            margin: 1.5rem 0 2.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            color: var(--slate-teal);
+            max-width: 44rem;
+            margin: 0 auto;
+            font-size: 0.95rem;
+        }
+
+        .divider-bar {
+            width: 5rem;
+            height: 0.2rem;
+            background: linear-gradient(to right, transparent, var(--teal-soft), transparent);
+            margin: 0.75rem auto;
+            border-radius: 0.25rem;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .module-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .module-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(8, 35, 54, 0.5);
+        }
+
+        .module-card:nth-child(1) {
+            border-top: 4px solid var(--teal-soft);
+        }
+
+        .module-card:nth-child(2) {
+            border-top: 4px solid var(--navy-dark);
+        }
+
+        .module-card:nth-child(3) {
+            border-top: 4px solid var(--slate-teal);
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .module-code {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--teal-soft);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .module-tag {
+            font-size: 0.7rem;
+            color: var(--teal-soft);
+            background: rgba(162, 213, 216, 0.2);
+            padding: 0.2rem 0.6rem;
+            border-radius: 9999px;
+            font-weight: 600;
+        }
+
+        .module-title {
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+        .lesson-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .lesson-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(8, 35, 54, 0.65);
+            border: 1px solid rgba(162, 213, 216, 0.14);
+            padding: 0.7rem 0.85rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            text-align: left;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.85rem;
+        }
+
+        .lesson-row:hover {
+            border-color: var(--teal-soft);
+            background: var(--glass-hover);
+            transform: translateX(3px);
+        }
+
+        .lesson-info {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .lesson-dot {
+            width: 0.4rem;
+            height: 0.4rem;
+            border-radius: 9999px;
+            background-color: var(--teal-soft);
+            flex-shrink: 0;
+        }
+
+        .lesson-duration {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--teal-soft);
+            background: rgba(162, 213, 216, 0.12);
+            padding: 0.2rem 0.5rem;
+            border-radius: 9999px;
+        }
+
+        .workspace-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .workspace-title {
+            font-size: 1.75rem;
+            margin: 0 0 0.25rem;
+        }
+
+        .workspace-sub {
+            color: var(--slate-teal);
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 0.25rem;
+            background: rgba(8, 35, 54, 0.7);
+            padding: 0.25rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: none;
+            color: var(--slate-teal);
+            padding: 0.35rem 0.75rem;
+            border-radius: 0.5rem;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-btn.active {
+            background: var(--teal-soft);
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+        .workspace-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .workspace-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sidebar {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 1rem;
+            padding: 1.25rem;
+            position: sticky;
+            top: 1.5rem;
+        }
+
+        .progress-wrap {
+            margin-bottom: 1.25rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--teal-soft);
+            margin-bottom: 0.4rem;
+            font-weight: 700;
+        }
+
+        .progress-bar {
+            height: 5px;
+            background: rgba(8, 35, 54, 0.6);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--teal-soft);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item {
+            width: 100%;
+            text-align: left;
+            background: rgba(15, 56, 84, 0.7);
+            border: 1px solid rgba(162, 213, 216, 0.2);
+            padding: 0.75rem 0.85rem;
+            border-radius: 0.85rem;
+            cursor: pointer;
+            color: #ffffff;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        .nav-item:hover {
+            border-color: var(--teal-soft);
+        }
+
+        .nav-item.active {
+            background: rgba(162, 213, 216, 0.16);
+            border-color: var(--teal-soft);
+            box-shadow: 0 0 0 1px rgba(162, 213, 216, 0.35);
+        }
+
+        .nav-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: var(--slate-teal);
+            margin-bottom: 0.2rem;
+        }
+
+        .nav-title {
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .done-badge {
+            background: var(--teal-soft);
+            color: var(--navy);
+            padding: 0.05rem 0.4rem;
+            border-radius: 9999px;
+            font-size: 0.65rem;
+            font-weight: 700;
+        }
+
+        .detail-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            backdrop-filter: blur(16px);
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .detail-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .detail-meta {
+            font-size: 0.75rem;
+            color: var(--teal-soft);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .detail-title {
+            font-size: 1.6rem;
+            margin: 0.25rem 0;
+        }
+
+        .detail-sub {
+            color: var(--slate-teal);
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.65rem;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-outline {
+            background: rgba(162, 213, 216, 0.16);
+            border: 1px solid rgba(162, 213, 216, 0.45);
+            color: var(--teal-soft);
+        }
+
+        .btn-outline:hover {
+            background: rgba(162, 213, 216, 0.28);
+            color: #ffffff;
+        }
+
+        .btn-primary {
+            background: var(--teal-soft);
+            color: var(--navy);
+        }
+
+        .btn-primary:hover {
+            background: #ffffff;
+            color: var(--navy);
+        }
+
+        .btn-primary.completed {
+            background: #ffffff;
+            color: var(--navy);
+        }
+
+        .content-block {
+            margin-bottom: 0;
+        }
+
+        .content-block h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            margin: 0 0 0.5rem;
+            color: #ffffff;
+        }
+
+        .content-block p {
+            color: #e2e8f0;
+            margin: 0 0 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .content-block ul {
+            padding-left: 1.25rem;
+            color: var(--slate-teal);
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        .content-block li {
+            margin-bottom: 0.25rem;
+        }
+
+        .callout {
+            background: rgba(8, 35, 54, 0.72);
+            border: 1px solid rgba(162, 213, 216, 0.35);
+            border-left: 3px solid var(--teal-soft);
+            border-radius: 0.75rem;
+            padding: 0.85rem 1rem;
+            margin: 0;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--teal-soft);
+            font-size: 0.8rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .callout p {
+            margin: 0;
+            color: #e2e8f0;
+            font-size: 0.85rem;
+        }
+
+        .takeaway {
+            color: var(--teal-soft);
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-top: 0.4rem;
+        }
+
+        .check-item,
+        .quiz-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(8, 35, 54, 0.55);
+            border: 1px solid rgba(162, 213, 216, 0.22);
+            border-radius: 0.65rem;
+            padding: 0.65rem 0.85rem;
+            margin-bottom: 0.45rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+        }
+
+        .check-item:hover,
+        .quiz-item:hover {
+            border-color: var(--teal-soft);
+            background: var(--glass-hover);
+        }
+
+        .check-item input,
+        .quiz-item input {
+            accent-color: var(--teal-soft);
+            width: 0.9rem;
+            height: 0.9rem;
+        }
+
+        .feedback {
+            margin-top: 0.6rem;
+            padding: 0.6rem;
+            border-radius: 0.65rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: none;
+        }
+
+        .feedback.ok {
+            display: block;
+            background: rgba(16, 185, 129, 0.1);
+            color: #10B981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .feedback.err {
+            display: block;
+            background: rgba(239, 68, 68, 0.1);
+            color: #EF4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 35, 54, 0.9);
+            backdrop-filter: blur(14px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--glass-bg);
+            border: 1px solid rgba(162, 213, 216, 0.45);
+            border-radius: 1.25rem;
+            max-width: 42rem;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(8, 35, 54, 0.5);
+        }
+
+        .modal-head {
+            padding: 1rem 1.25rem;
+            background: rgba(8, 35, 54, 0.85);
+            border-bottom: 1px solid rgba(162, 213, 216, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .modal-head h2 {
+            font-size: 1.15rem;
+            margin: 0.1rem 0 0;
+        }
+
+        .close-btn {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 9999px;
+            border: none;
+            background: rgba(162, 213, 216, 0.15);
+            color: var(--teal-soft);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            background: rgba(162, 213, 216, 0.25);
+        }
+
+        .modal-body {
+            padding: 1.25rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .video-frame {
+            width: 100%;
+            max-width: 240px;
+            margin: 0 auto;
+            aspect-ratio: 9/16;
+            background: var(--navy-dark);
+            border-radius: 0.85rem;
+            overflow: hidden;
+            border: 1px solid rgba(162, 213, 216, 0.35);
+        }
+
+        .video-frame video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-info h4 {
+            color: var(--teal-soft);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+            font-weight: 700;
+        }
+
+        .modal-info ul {
+            padding-left: 1.1rem;
+            color: var(--slate-teal);
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        .modal-info li {
+            margin-bottom: 0.25rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 1.25rem 1rem;
+            color: rgba(140, 176, 181, 0.75);
+            font-size: 0.75rem;
+            border-top: 1px solid rgba(162, 213, 216, 0.12);
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <nav class="top-nav">
+            <button id="backBtn" class="back-pill" onclick="handleBack()">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M19 12H5M12 19l-7-7 7-7" />
+                </svg>
+                Back to Categories
+            </button>
+            <a href="index.html" class="brand-mini">
+                <img src="images/logo hp.png" alt="AeroTeach Logo" class="brand-mini-logo">
+                <span class="brand-mini-title">AEROTEACH</span>
+            </a>
+        </nav>
+
+        <section id="viewModules">
+            <div class="hero">
+                <h1>Micro-Learning Videos Hub</h1>
+                <div class="divider-bar"></div>
+                <p>Select any module to open its interactive learning workspace with explanations, classroom examples,
+                    checks and case studies.</p>
+            </div>
+
+            <div class="modules-grid" id="modulesGrid"></div>
+        </section>
+
+        <section id="viewWorkspace" class="hidden">
+            <div class="workspace-header">
+                <div>
+                    <h1 id="wsTitle" class="workspace-title">Module Title</h1>
+                    <p id="wsSub" class="workspace-sub">Module description.</p>
+                </div>
+                <div class="filters">
+                    <button class="filter-btn active" onclick="setFilter('All')">All</button>
+                    <button class="filter-btn" onclick="setFilter('Beginner')">Beginner</button>
+                    <button class="filter-btn" onclick="setFilter('Intermediate')">Intermediate</button>
+                    <button class="filter-btn" onclick="setFilter('Advanced')">Advanced</button>
+                </div>
+            </div>
+
+            <div class="workspace-layout">
+                <aside class="sidebar">
+                    <div class="progress-wrap">
+                        <div class="progress-label"><span>Progress</span><span id="progText">0 of 0</span></div>
+                        <div class="progress-bar">
+                            <div id="progFill" class="progress-fill"></div>
+                        </div>
+                    </div>
+                    <div id="navList" class="nav-list"></div>
+                </aside>
+                <article id="detailCard" class="detail-card"></article>
+            </div>
+        </section>
+    </div>
+
+
+    <div id="videoModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div>
+                    <span id="modMeta"
+                        style="font-size: 0.75rem; color: var(--teal-soft); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Module</span>
+                    <h2 id="modTitle" class="modal-title">Lesson Video</h2>
+                </div>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="video-frame">
+                    <video id="vidPlayer" controls>
+                        <source src="" type="video/mp4">
+                    </video>
+                </div>
+                <div class="modal-info">
+                    <h4>Key Takeaways</h4>
+                    <ul id="modTakeaways"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const modulesData = {
+            m1: {
+                title: "AI Fundamentals for Educators",
+                subtitle: "Core concepts, model architectures, and realistic boundaries for modern classrooms.",
+                lessons: [
+                    { id: "m1-a", code: "A", level: "Beginner", duration: "60s", title: "What is Generative AI", summary: "How predictive models draft text, summaries, and classroom ideas from patterns.", explanation: ["Generative AI learns statistical patterns from large datasets and predicts the next most likely token to generate text, audio, or visuals.", "Unlike a fixed database, it synthesizes new drafts on demand—which makes it great for brainstorming but still requires teacher verification."], bullets: ["AI in everyday school and home life", "Pattern prediction vs. static lookup tables", "Why teacher review stays essential"], exampleTitle: "Classroom Example", exampleText: "Comparing a glossary lookup with asking an AI assistant to draft three warm-up questions for a Grade 8 science review.", checkPrompt: "Check each practice you recognize as generative/adaptive:", checkItems: ["Drafting 3 alternate reading-comprehension analogies", "Looking up a fixed student ID in a spreadsheet", "Generating practice flashcards from a teacher-approved summary"], caseTitle: "Case Study: Preparatory Science Team", caseText: "Teachers used generative AI to draft starter prompts, then edited vocabulary so it matched the school curriculum workbook.", takeaway: "Treat generative AI as a fast drafting partner, never an unverified authority.", question: "What best describes Generative AI in a classroom?", options: ["It predicts and generates new drafts based on learned patterns", "It stores a fixed copy of every textbook page verbatim", "It replaces the need to verify curriculum accuracy"], correctIndex: 0, videoFile: "videos/Module1-lesson1.mp4", takeaways: ["Generative AI predicts tokens to construct drafts.", "Always verify alignment with your syllabus."] },
+                    { id: "m1-b", code: "B", level: "Beginner", duration: "65s", title: "Common AI Technology", summary: "LLMs, multimodal assistants, and grounded document tools at a glance.", explanation: ["Modern classrooms mostly interact with Large Language Models (LLMs), multimodal systems that read images/PDFs, and source-grounded notebooks.", "Choosing the right architecture saves time and reduces errors before you even write a prompt."], bullets: ["Text LLMs for drafting and rewriting", "Multimodal models for diagrams and worksheets", "Source-grounded tools for PDF study guides"], exampleTitle: "Classroom Example", exampleText: "Using a source-grounded notebook for a history PDF while using a chat assistant to brainstorm discussion questions.", checkPrompt: "Check workflows that match multimodal or grounded AI tools:", checkItems: ["Summarizing a 12-page uploaded PDF with citations", "Typing a manual formula into a calculator", "Extracting key steps from a photographed lab chart"], caseTitle: "Case Study: Science Department", caseText: "Physics teachers separated diagram explanation from quiz drafting, cutting revision time in half.", takeaway: "Match the tool architecture to the format of your source material.", question: "Which tool is best suited for answering questions strictly from an uploaded PDF?", options: ["A source-grounded document workspace", "A basic spellchecker", "A static image cropper"], correctIndex: 0, videoFile: "videos/Module1-lesson2", takeaways: ["Different AI architectures fit different inputs.", "Ground outputs in approved sources whenever possible."] },
+                    { id: "m1-c", code: "C", level: "Intermediate", duration: "70s", title: "Capabilities and Limitations", summary: "Where AI accelerates prep—and where hallucinations, bias, and context limits appear.", explanation: ["AI excels at summarizing, reformatting, and generating variations, yet it can fabricate citations or miss local exam nuances.", "A human-in-the-loop gate protects students from confident-sounding mistakes."], bullets: ["Strong at formatting and first drafts", "Prone to plausible-sounding errors without sources", "Requires grade-level and cultural review"], exampleTitle: "Classroom Example", exampleText: "Catching a fabricated historical date in an AI-generated timeline before handing it to secondary students.", checkPrompt: "Check steps that belong in a teacher verification gate:", checkItems: ["Checking formulas, dates, and definitions against the textbook", "Verifying tone and reading level for the class", "Publishing raw AI output without reading it"], caseTitle: "Case Study: Secondary School", caseText: "A department lead added a 2-minute fact-check step before printing worksheets, eliminating exam-prep errors.", takeaway: "Speed belongs to AI; accountability always belongs to the educator.", question: "Why is human-in-the-loop review required for AI outputs?", options: ["AI can produce confident errors or miss local curriculum rules", "AI cannot format text into bullet points", "Browsers block AI-generated worksheets"], correctIndex: 0, videoFile: "videos/Module1-lesson3", takeaways: ["Never skip fact-checking dates, formulas, or citations.", "Keep final grading and approval human-led."] }
+                ]
+            },
+            m2: {
+                title: "Practical Application",
+                subtitle: "Turn AI into daily classroom leverage across planning, design, assessment, and admin.",
+                lessons: [
+                    { id: "m2-a", code: "A", level: "Beginner", duration: "60s", title: "Lesson Planning", summary: "Build timed objectives, hooks, and exit tickets without starting from a blank page.", explanation: ["Give AI your lesson objective, class duration, and student readiness levels to get a structured draft in seconds.", "Refine pacing and active-learning transitions based on your real classroom dynamics."], bullets: ["Clear learning objective + time blocks", "Differentiated extension and support tasks", "Quick formative exit ticket"], exampleTitle: "Classroom Example", exampleText: "Generating a 45-minute algebra review plan with a 5-minute warm-up and two tiered practice sets.", checkPrompt: "Check elements that make an AI lesson plan usable:", checkItems: ["Explicit time allocation per activity", "Alignment to stated learning outcomes", "Vague 'teach everything' prompt with no grade level"], caseTitle: "Case Study: Prep School Cohort", caseText: "Teachers standardized a reusable lesson-plan template so substitute plans stayed consistent.", takeaway: "Specific constraints produce teachable lesson plans.", question: "What improves an AI-drafted lesson plan the most?", options: ["Specifying duration, grade level, and target objectives", "Omitting the subject and topic", "Asking for maximum length with no structure"], correctIndex: 0, videoFile: "videos/module2-lesson1.mp4", takeaways: ["Anchor prompts in objectives and timing.", "Edit pacing to match your students."] },
+                    { id: "m2-b", code: "B", level: "Intermediate", duration: "65s", title: "Curriculum Design", summary: "Map multi-week units with spiral review and checkpoint assessments.", explanation: ["AI can help sequence prerequisites across weeks so foundational skills are revisited before cumulative exams.", "Use it to spot gaps between lab activities, readings, and quizzes."], bullets: ["Prerequisite sequencing across weeks", "Spiral review checkpoints", "Balanced cognitive demand"], exampleTitle: "Classroom Example", exampleText: "Mapping a 4-week chemistry unit with weekly lab reflections and mid-unit diagnostic checks.", checkPrompt: "Check items that strengthen a multi-week unit map:", checkItems: ["Spaced retrieval practice", "Clear milestone checks before exams", "Unrelated filler worksheets"], caseTitle: "Case Study: STEM Coordinator", caseText: "Sequencing vocabulary before problem sets reduced early-unit confusion.", takeaway: "Use AI to audit unit flow, not to replace scope-and-sequence standards.", question: "How does AI best support curriculum design?", options: ["Mapping sequences, checkpoints, and spiral review ideas", "Replacing national standards automatically", "Grading final transcripts without rubrics"], correctIndex: 0, videoFile: "videos/module2-lesson2.mp4", takeaways: ["Pair units with periodic retrieval checks.", "Verify prerequisite order manually."] },
+                    { id: "m2-c", code: "C", level: "Beginner", duration: "60s", title: "Content Creation", summary: "Adapt one reading passage into simplified, standard, and challenge companions.", explanation: ["Differentiation is faster when you start from one verified source text and ask for parallel reading tiers.", "Keep core concepts identical while adjusting sentence complexity and scaffolding."], bullets: ["Simplified reading companions", "Glossary callouts for key terms", "Extension prompts for fast finishers"], exampleTitle: "Classroom Example", exampleText: "Turning a dense geography paragraph into a 3-bullet summary plus a vocabulary matching box.", checkPrompt: "Check practices that preserve fairness during differentiation:", checkItems: ["Keeping core concepts consistent across tiers", "Adding vocabulary support where needed", "Removing all assessments for lower tiers"], caseTitle: "Case Study: Inclusive Classroom", caseText: "Dual-tier reading sheets increased participation during whole-class discussions.", takeaway: "Differentiate the scaffold, not the dignity of the task.", question: "What is key when adapting reading materials with AI?", options: ["Preserve core concepts while adjusting scaffolds", "Change the scientific facts for each group", "Remove key terminology completely"], correctIndex: 0, videoFile: "videos/module2-lesson3", takeaways: ["Start from vetted source text.", "Keep terminology consistent across tiers."] },
+                    { id: "m2-d", code: "D", level: "Intermediate", duration: "65s", title: "Assessment and Evaluation", summary: "Draft Bloom's-aligned questions, distractors, and transparent grading rubrics.", explanation: ["Ask AI for items across recall, application, and analysis—and inspect distractors so wrong answers test real misconceptions.", "Pair rubrics with concrete examples of proficient work."], bullets: ["Bloom's Taxonomy question tiers", "Diagnostic distractors", "Clear rubric criteria"], exampleTitle: "Classroom Example", exampleText: "Creating a 4-level rubric for short lab conclusions with observable evidence criteria.", checkPrompt: "Check signs of a strong AI-assisted quiz:", checkItems: ["One unambiguous correct answer per MCQ", "Plausible distractors tied to concepts", "Answer key verified by the teacher"], caseTitle: "Case Study: Math Department", caseText: "Auditing AI distractors caught wording ambiguities before quiz day.", takeaway: "Always test-solve AI-generated questions yourself.", question: "What should you do before using AI-generated quiz questions?", options: ["Verify the answer key, wording, and alignment", "Assume distractors are pedagogically sound", "Skip rubric definitions"], correctIndex: 0, videoFile: "videos/module2-lesson3.mp4", takeaways: ["Audit distractors and answer keys.", "Align rubrics to observable criteria."] },
+                    { id: "m2-e", code: "E", level: "Beginner", duration: "60s", title: "Administration Work", summary: "Draft parent notices, trip checklists, and meeting agendas cleanly.", explanation: ["Routine communications are an easy win for AI—as long as you strip out private student details first.", "Keep notices short, action-oriented, and easy to translate."], bullets: ["Clear deadlines and action items", "Polite, consistent family updates", "Zero PII in prompts"], exampleTitle: "Classroom Example", exampleText: "Drafting a bilingual parent reminder about science fair poster dimensions and submission dates.", checkPrompt: "Check safe habits for admin prompts:", checkItems: ["Using placeholders instead of student names", "Confirming dates and fees manually", "Pasting full attendance rosters into chat"], caseTitle: "Case Study: School Office", caseText: "Standardized notice templates cut parent-email drafting time to under three minutes.", takeaway: "Automate the phrasing, never paste sensitive student records.", question: "What belongs in an admin prompt?", options: ["Event details and placeholders without student PII", "Student national IDs or grades", "Private medical notes"], correctIndex: 0, videoFile: "videos/module2-lesson4.mp4", takeaways: ["Keep student data out of prompts.", "Double-check dates and logistics."] }
+                ]
+            },
+            m3: {
+                title: "Prompt Engineering",
+                subtitle: "Structure clear instructions, control tone, and reuse reliable teacher templates.",
+                lessons: [
+                    { id: "m3-a", code: "A", level: "Beginner", duration: "60s", title: "The Prompt Framework", summary: "Role + Task + Context + Format + Constraints for repeatable outputs.", explanation: ["Vague prompts force the model to guess. A compact framework tells it who to act as, what to build, and how to format it.", "Iterate in short follow-ups rather than rewriting everything from scratch."], bullets: ["Define role and grade level", "Specify output format (table, bullets, rubric)", "State constraints (length, reading level)"], exampleTitle: "Classroom Example", exampleText: "Asking for a 5-row comparison table of renewable energy sources for Grade 6 in plain English.", checkPrompt: "Check components of a high-signal prompt:", checkItems: ["Target audience & grade", "Desired output structure", "Acceptance criteria or limits"], caseTitle: "Case Study: Teacher Workshop", caseText: "Adding a format constraint cut post-generation editing by 40%.", takeaway: "Structure beats cleverness in classroom prompts.", question: "Which prompt is most effective?", options: ["Role + topic + grade level + exact table format", "Just the word 'history'", "Copy-pasting an entire book without instructions"], correctIndex: 0, videoFile: "videos/module3-lesson1.mp4", takeaways: ["Specify format and audience upfront.", "Refine with targeted follow-ups."] },
+                    { id: "m3-b", code: "B", level: "Intermediate", duration: "60s", title: "Modifying AI Output Tone", summary: "Shift between encouraging, concise, Socratic, or exam-focused phrasing.", explanation: ["Tone shapes student confidence. A Socratic tutor asks guiding questions; a study sheet stays crisp and scannable.", "Provide one short sample sentence if you want a specific voice."], bullets: ["Socratic hints vs. direct answers", "Concise bulleted study notes", "Encouraging feedback phrasing"], exampleTitle: "Classroom Example", exampleText: "Changing harsh quiz feedback into constructive next steps with one worked example.", checkPrompt: "Check cues that adjust tone effectively:", checkItems: ["Asking for guiding hints instead of final answers", "Requesting concise 2-sentence summaries", "Using all-caps complaints"], caseTitle: "Case Study: Tutoring Club", caseText: "Socratic hint prompts encouraged students to try two steps before checking solutions.", takeaway: "Few-shot examples lock in tone faster than adjectives alone.", question: "How do you get guiding hints instead of full answers?", options: ["Instruct the model to ask one question at a time without revealing the final answer", "Ask it to solve the entire exam immediately", "Disable punctuation"], correctIndex: 0, videoFile: "videos/module3-lesson2.mp4", takeaways: ["Match tone to the learning goal.", "Use short examples to anchor style."] },
+                    { id: "m3-c", code: "C", level: "Advanced", duration: "65s", title: "Essential Prompts Library", summary: "Maintain a shared department bank of tested prompts with version notes.", explanation: ["Save prompts by workflow (Warm-ups, Rubrics, Differentiation, Lab Safety) with placeholders like [GRADE] and [TOPIC].", "Review quarterly so outdated instructions get retired."], bullets: ["Folder by classroom task", "Use bracketed placeholders", "Record what worked and why"], exampleTitle: "Classroom Example", exampleText: "A shared doc with 6 verified prompts used by all teachers during midterm revision week.", checkPrompt: "Check traits of a maintainable prompt library:", checkItems: ["Clear placeholders", "Task tags", "Periodic accuracy checks"], caseTitle: "Case Study: Department Playbook", caseText: "New teachers onboarded faster using the team's annotated prompt bank.", takeaway: "Treat your best prompts like reusable lab protocols.", question: "Why use bracketed placeholders in a prompt library?", options: ["They make templates reusable across topics and classes", "They bypass privacy policies", "They prevent editing"], correctIndex: 0, videoFile: "videos/module3-lesson3.mp4", takeaways: ["Organize by workflow and grade.", "Retire prompts that drift."] }
+                ]
+            }
+        };
+
+        let activeMod = null, activeLesson = null, activeFilter = "All";
+        const completed = new Set(JSON.parse(localStorage.getItem('at_prog') || '[]'));
+        const checks = {}, quizzes = {};
+
+        function init() {
+            const grid = document.getElementById('modulesGrid');
+            grid.innerHTML = Object.entries(modulesData).map(([key, mod], i) => `
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-code">Module 0${i + 1}</span>
+                        <span class="module-tag">${['Foundations', 'Workflow', 'Mastery'][i]}</span>
+                    </div>
+                    <h2 class="module-title">${mod.title}</h2>
+                    <div class="lesson-list">
+                        ${mod.lessons.map(l => `
+                            <button class="lesson-row" onclick="openWorkspace('${key}', '${l.id}')">
+                                <div class="lesson-info">
+                                    <div class="lesson-dot"></div>
+                                    <span><b>${l.code}.</b> ${l.title}</span>
+                                </div>
+                                <span class="lesson-duration">${l.duration}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openWorkspace(key, lessonId) {
+            activeMod = key; activeFilter = "All";
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.textContent === 'All'));
+            const mod = modulesData[key];
+            activeLesson = lessonId || mod.lessons[0].id;
+
+            document.getElementById('viewModules').classList.add('hidden');
+            document.getElementById('viewWorkspace').classList.remove('hidden');
+            document.getElementById('backBtn').innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Modules';
+            document.getElementById('wsTitle').textContent = mod.title;
+            document.getElementById('wsSub').textContent = mod.subtitle;
+            renderWorkspace();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleBack() {
+            if (activeMod) {
+                activeMod = null; activeLesson = null;
+                closeModal();
+                document.getElementById('viewWorkspace').classList.add('hidden');
+                document.getElementById('viewModules').classList.remove('hidden');
+                document.getElementById('backBtn').innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back to Categories';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                window.location.href = "categories.html";
+            }
+        }
+
+        function setFilter(level) {
+            activeFilter = level;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.textContent === level));
+            const mod = modulesData[activeMod];
+            const filtered = level === "All" ? mod.lessons : mod.lessons.filter(l => l.level === level);
+            if (filtered.length && !filtered.some(l => l.id === activeLesson)) activeLesson = filtered[0].id;
+            renderWorkspace();
+        }
+
+        function renderWorkspace() {
+            const mod = modulesData[activeMod];
+            const filtered = activeFilter === "All" ? mod.lessons : mod.lessons.filter(l => l.level === activeFilter);
+            const done = mod.lessons.filter(l => completed.has(l.id)).length;
+            const pct = Math.round((done / mod.lessons.length) * 100);
+
+            document.getElementById('progText').textContent = `${done} of ${mod.lessons.length}`;
+            document.getElementById('progFill').style.width = `${pct}%`;
+
+            const nav = document.getElementById('navList');
+            nav.innerHTML = filtered.map(l => {
+                const isDone = completed.has(l.id);
+                return `
+                <button class="nav-item ${l.id === activeLesson ? 'active' : ''}" onclick="setActiveLesson('${l.id}')">
+                    <div class="nav-meta"><span>${l.level} · ${l.duration}</span>${isDone ? '<span class="done-badge">Done</span>' : ''}</div>
+                    <div class="nav-title">${l.code}: ${l.title}</div>
+                </button>`;
+            }).join('');
+
+            const current = filtered.find(l => l.id === activeLesson) || filtered[0];
+            activeLesson = current.id;
+            renderDetail(current);
+        }
+
+        function setActiveLesson(id) { activeLesson = id; renderWorkspace(); }
+
+        function renderDetail(l) {
+            const isDone = completed.has(l.id);
+            const savedChecks = checks[l.id] || [];
+            const savedQuiz = quizzes[l.id];
+
+            document.getElementById('detailCard').innerHTML = `
+                <div class="detail-top">
+                    <div>
+                        <div class="detail-meta">${l.level} · ${l.duration} video & practice</div>
+                        <h2 class="detail-title">${l.title}</h2>
+                        <p class="detail-sub">${l.summary}</p>
+                    </div>
+                    <div class="action-btns">
+                        <button class="btn btn-outline" onclick="openVideo('${l.id}')">▶ Watch Video</button>
+                        <button class="btn ${isDone ? 'btn-primary completed' : 'btn-primary'}" onclick="toggleDone('${l.id}')">${isDone ? '✓ Completed' : 'Mark Complete'}</button>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h3>Simplified Explanation</h3>
+                    ${l.explanation.map(p => `<p>${p}</p>`).join('')}
+                    <ul>${l.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+                </div>
+
+                <div class="callout">
+                    <div class="callout-title">${l.exampleTitle}</div>
+                    <p>${l.exampleText}</p>
+                </div>
+
+                <div class="content-block">
+                    <h3>Quick Classification Check</h3>
+                    <p>${l.checkPrompt}</p>
+                    ${l.checkItems.map((item, idx) => `
+                        <label class="check-item">
+                            <input type="checkbox" ${savedChecks.includes(idx) ? 'checked' : ''} onchange="toggleCheck('${l.id}', ${idx}, this.checked)">
+                            <span>${item}</span>
+                        </label>
+                    `).join('')}
+                </div>
+
+                <div class="callout">
+                    <div class="callout-title">${l.caseTitle}</div>
+                    <p>${l.caseText}</p>
+                    <div class="takeaway">${l.takeaway}</div>
+                </div>
+
+                <div class="content-block">
+                    <h3>Quick Knowledge Check</h3>
+                    <p>${l.question}</p>
+                    ${l.options.map((opt, idx) => `
+                        <label class="quiz-item">
+                            <input type="radio" name="q_${l.id}" ${savedQuiz === idx ? 'checked' : ''} onchange="quizzes['${l.id}'] = ${idx}">
+                            <span>${opt}</span>
+                        </label>
+                    `).join('')}
+                    <button class="btn btn-primary" style="margin-top:0.75rem" onclick="checkQuiz('${l.id}', ${l.correctIndex})">Check Answer</button>
+                    <div id="fb_${l.id}" class="feedback"></div>
+                </div>
+            `;
+        }
+
+        function toggleDone(id) {
+            completed.has(id) ? completed.delete(id) : completed.add(id);
+            localStorage.setItem('at_prog', JSON.stringify([...completed]));
+            renderWorkspace();
+        }
+
+        function toggleCheck(id, idx, val) {
+            const arr = new Set(checks[id] || []);
+            val ? arr.add(idx) : arr.delete(idx);
+            checks[id] = [...arr];
+        }
+
+        function checkQuiz(id, correct) {
+            const chosen = quizzes[id];
+            const fb = document.getElementById(`fb_${id}`);
+            if (chosen === undefined) { fb.textContent = "Select an option first."; fb.className = "feedback err"; return; }
+            if (chosen === correct) { fb.textContent = "Correct. Great classroom judgment."; fb.className = "feedback ok"; }
+            else { fb.textContent = "Not quite. Review the explanation and try again."; fb.className = "feedback err"; }
+        }
+
+        function openVideo(id) {
+            const mod = modulesData[activeMod];
+            const l = mod.lessons.find(x => x.id === id);
+            if (!l) return;
+            document.getElementById('modMeta').textContent = `${mod.title} · Lesson ${l.code}`;
+            document.getElementById('modTitle').textContent = l.title;
+            document.getElementById('modTakeaways').innerHTML = l.takeaways.map(t => `<li>${t}</li>`).join('');
+            const p = document.getElementById('vidPlayer');
+            p.src = l.videoFile; p.load();
+            document.getElementById('videoModal').classList.add('active');
+        }
+
+        function closeModal() {
+            const p = document.getElementById('vidPlayer');
+            p.pause(); p.src = "";
+            document.getElementById('videoModal').classList.remove('active');
+        }
+
+        document.getElementById('videoModal').addEventListener('click', e => { if (e.target.id === 'videoModal') closeModal(); });
+
+        init();
+    </script>
+</body>
+
+</html>
