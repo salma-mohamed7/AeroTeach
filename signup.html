@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>register</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #0F3854;
+            --teal-muted: #3A7596;
+            --teal-soft: #A2D5D8;
+            --slate-teal: #8CB0B5;
+            --navy-dark: #082336;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Tajawal', sans-serif;
+            background: radial-gradient(circle at center, #1B4E70 0%, #0F3854 60%, #082336 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::selection {
+            background-color: var(--teal-soft);
+            color: var(--navy);
+        }
+
+        .font-heading {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Header */
+        .page-header {
+            width: 100%;
+            padding: 1.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .brand-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: #ffffff;
+        }
+
+        .brand-logo {
+            width: 3rem;
+            height: 3rem;
+            object-fit: contain;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(162, 213, 216, 0.3);
+            background-color: var(--navy);
+            padding: 0.25rem;
+            transition: transform 0.3s ease;
+        }
+
+        .brand-link:hover .brand-logo {
+            transform: scale(1.05);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-title {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 0.05em;
+            color: #ffffff;
+            line-height: 1.15;
+        }
+
+        .brand-subtitle {
+            font-size: 0.625rem;
+            color: var(--slate-teal);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-top: 0.15rem;
+        }
+
+        .back-home-link {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--slate-teal);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: color 0.2s ease;
+        }
+
+        .back-home-link:hover {
+            color: var(--teal-soft);
+        }
+
+
+        .auth-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        .glass-card {
+            width: 100%;
+            max-width: 28rem;
+            background: rgba(15, 56, 84, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(162, 213, 216, 0.3);
+            box-shadow: 0 20px 50px rgba(8, 35, 54, 0.5);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        .tab-bar {
+            display: flex;
+            padding: 0.25rem;
+            background-color: rgba(8, 35, 54, 0.8);
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(162, 213, 216, 0.2);
+        }
+
+        .tab-btn {
+            width: 50%;
+            padding: 0.75rem 0.5rem;
+            font-size: 0.875rem;
+            border-radius: 0.75rem;
+            font-weight: 500;
+            text-align: center;
+            background: transparent;
+            border: none;
+            color: var(--slate-teal);
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background-color: var(--teal-soft);
+            color: var(--navy);
+            font-weight: 700;
+        }
+
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .auth-form--signup {
+            gap: 1rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--slate-teal);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-form--signup .field-label {
+            margin-bottom: 0.375rem;
+        }
+
+        .password-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .password-row .field-label {
+            margin-bottom: 0;
+        }
+
+        .forgot-link {
+            font-size: 0.75rem;
+            color: var(--teal-soft);
+            text-decoration: none;
+        }
+
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            font-size: 0.875rem;
+            font-family: 'Tajawal', sans-serif;
+            background: rgba(8, 35, 54, 0.6);
+            border: 1px solid rgba(162, 213, 216, 0.3);
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .auth-form--signup .input-field {
+            padding-top: 0.625rem;
+            padding-bottom: 0.625rem;
+        }
+
+        .input-field::placeholder {
+            color: rgba(140, 176, 181, 0.65);
+        }
+
+        .input-field option {
+            background-color: var(--navy-dark);
+            color: #ffffff;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--teal-soft);
+            box-shadow: 0 0 10px rgba(162, 213, 216, 0.3);
+        }
+
+        .remember-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding-top: 0.25rem;
+        }
+
+        .remember-checkbox {
+            accent-color: var(--teal-soft);
+            border-radius: 0.25rem;
+            cursor: pointer;
+        }
+
+        .remember-label {
+            font-size: 0.75rem;
+            color: var(--slate-teal);
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border-radius: 0.75rem;
+            background-color: var(--teal-soft);
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            border: none;
+            cursor: pointer;
+            margin-top: 1rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        @media (min-width: 640px) {
+            .page-header {
+                padding: 1.5rem 2rem;
+            }
+
+            .back-home-link {
+                font-size: 0.875rem;
+            }
+
+            .glass-card {
+                padding: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="page-header">
+        <a href="index.html" class="brand-link">
+            <img src="images/logo hp.png" alt="AeroTeach Logo" class="brand-logo">
+            <div class="brand-text">
+                <span class="brand-title">AeroTeach</span>
+                <span class="brand-subtitle">SMART AI ADAPTATION</span>
+            </div>
+        </a>
+
+        <a href="index.html" class="back-home-link">
+            &larr; Back to Home
+        </a>
+    </header>
+
+    <main class="auth-main">
+        <div class="glass-card">
+
+            <div class="tab-bar">
+                <button id="tab-login-btn" type="button" onclick="switchTab('login')" class="tab-btn active">
+                    Log In
+                </button>
+                <button id="tab-signup-btn" type="button" onclick="switchTab('signup')" class="tab-btn">
+                    Sign Up
+                </button>
+            </div>
+
+            <form id="login-form" class="auth-form" action="categories.html" method="GET">
+                <div>
+                    <label class="field-label">Email Address</label>
+                    <input type="email" required placeholder="teacher@school.edu" class="input-field">
+                </div>
+
+                <div>
+                    <div class="password-row">
+                        <label class="field-label">Password</label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+                    <input type="password" required placeholder="••••••••" class="input-field">
+                </div>
+
+                <div class="remember-row">
+                    <input type="checkbox" id="remember" class="remember-checkbox">
+                    <label for="remember" class="remember-label">Remember me for 30 days</label>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Sign In to Portal
+                </button>
+            </form>
+
+            <form id="signup-form" class="auth-form auth-form--signup hidden" action="categories.html" method="GET">
+                <div>
+                    <label class="field-label">Full Name</label>
+                    <input type="text" required placeholder="Full Name" class="input-field">
+                </div>
+
+                <div>
+                    <label class="field-label">School / Institutional Role</label>
+                    <select class="input-field">
+                        <option value="k12">K-12 Educator</option>
+                        <option value="higher-ed">Higher Education Professor</option>
+                        <option value="admin">Curriculum Specialist / Admin</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="field-label">Educational Email</label>
+                    <input type="email" required placeholder="name@school.edu" class="input-field">
+                </div>
+
+                <div>
+                    <label class="field-label">Password</label>
+                    <input type="password" required placeholder="At least 8 characters" class="input-field">
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Create Teacher Account
+                </button>
+            </form>
+
+        </div>
+    </main>
+
+    <script>
+        function switchTab(tab) {
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const loginBtn = document.getElementById('tab-login-btn');
+            const signupBtn = document.getElementById('tab-signup-btn');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+
+                loginBtn.classList.add('active');
+                signupBtn.classList.remove('active');
+            } else {
+                signupForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+
+                signupBtn.classList.add('active');
+                loginBtn.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+
+</html>
